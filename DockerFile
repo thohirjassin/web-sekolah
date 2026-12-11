@@ -1,15 +1,3 @@
 FROM php:8.2-apache
-
-# Instal ekstensi MySQL PDO & mysqli
-RUN docker-php-ext-install pdo pdo_mysql mysqli
-
-# Aktifkan mod_rewrite Apache
-RUN a2enmod rewrite
-
-# Salin seluruh kode aplikasi dari folder src ke dalam image
-COPY ./src /var/www/html/
-
-# Atur hak akses folder web
-RUN chown -R www-data:www-data /var/www/html
-
-WORKDIR /var/www/html
+COPY . /var/www/html/
+EXPOSE 80
